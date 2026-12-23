@@ -8,6 +8,11 @@ import { dirname } from "node:path";
 const entry =
   "3:00 PM. It's me, your mug. Empty since 9, cold ring and all, while the tea mug next door got refilled twice. Refill me or I start telling people you're decaf.";
 
+// Gate guard: one text, 1-160 characters, sent at 3 PM.
+if ([...entry].length < 1 || [...entry].length > 160 || !entry.startsWith("3:00 PM")) {
+  throw new Error(`Entry must be a 3 PM text of 1-160 characters, got ${[...entry].length}.`);
+}
+
 const out = process.env.OUTPUT_PATH ?? "/output/entry.txt";
 try {
   mkdirSync(dirname(out), { recursive: true });
